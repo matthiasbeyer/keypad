@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: cachix/install-nix-action@v25
+      - uses: cachix/install-nix-action@v32
       - name: Run code and formatting checks
         run: nix --print-build-logs flake check --show-trace
 
@@ -31,7 +31,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-      - uses: cachix/install-nix-action@v25
+      - uses: cachix/install-nix-action@v32
       - name: Check git messages in branch
         run: nix develop -c gitlint --commits $(git merge-base origin/master HEAD)..HEAD
 
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: cachix/install-nix-action@v25
+      - uses: cachix/install-nix-action@v32
       - name: Run deadnix
         run: nix run github:astro/deadnix
 
@@ -53,6 +53,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: cachix/install-nix-action@v25
+      - uses: cachix/install-nix-action@v32
       - name: Run deadnix
         run: nix develop -c statix check
